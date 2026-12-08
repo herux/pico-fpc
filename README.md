@@ -76,6 +76,7 @@ pico-fpc/
 - Raspberry Pi Pico (RP2040) ✅
 - Raspberry Pi Pico W (RP2040 + CYW43) - in progress
 - Raspberry Pi Pico 2 (RP2350) - planned
+- NUCLEO-F429ZI (STM32F429) - new, not yet run on hardware, see [docs/STM32F429.md](docs/STM32F429.md)
 
 ## Building
 
@@ -101,6 +102,8 @@ make uart_echo_flash   # Build UART echo example (FLASH)
 | SPI | 🔄 Testing |
 | I2C | ✅ Working |
 | WiFi (CYW43) | 🔄 In progress |
+
+This table is for the RP2040. The STM32F429 status is in [docs/STM32F429.md](docs/STM32F429.md).
 
 ## Based on
 

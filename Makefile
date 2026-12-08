@@ -4,7 +4,7 @@
 #
 
 # FPC Cross Compiler
-FPC = /Users/herux/fpcupdeluxe/fpc/bin/aarch64-darwin/ppcarm
+FPC = /Users/herux/fpcupdeluxe324/fpc/bin/aarch64-darwin/ppcarm
 
 # ARM tools
 OBJCOPY = /opt/homebrew/bin/arm-none-eabi-objcopy
@@ -20,7 +20,7 @@ BUILD_DIR = build
 LIB_DIR = lib
 
 # FPC embedded RTL
-FPC_RTL = /Users/herux/fpcupdeluxe/fpc/units/arm-embedded
+FPC_RTL = /Users/herux/fpcupdeluxe324/fpc/units/arm-embedded/armv6m/eabi/rtl
 
 # Unit search path
 UNIT_PATH = -Fu$(FPC_RTL) -Fu$(HARDWARE_DIR) -Fu$(PICO_DIR) -Fu$(WIFI_DIR)
@@ -101,6 +101,14 @@ pwm_test: $(BUILD_DIR)
 	$(PICOTOOL) uf2 convert $(BUILD_DIR)/pwm_test.elf $(BUILD_DIR)/pwm_test.uf2 --family rp2040
 	@echo "Done:"
 	@ls -la $(BUILD_DIR)/pwm_test.*
+
+pwm_dshot_test: $(BUILD_DIR)
+	@echo "Compiling pwm_dshot_test (RAM mode)..."
+	$(FPC) $(FPC_FLAGS) -k"--script=rp2040_memory.ld" -k"--noinhibit-exec" $(EXAMPLES_DIR)/pwm/pwm_dshot_test.pas
+	@echo "Converting to UF2..."
+	$(PICOTOOL) uf2 convert $(BUILD_DIR)/pwm_dshot_test.elf $(BUILD_DIR)/pwm_dshot_test.uf2 --family rp2040
+	@echo "Done:"
+	@ls -la $(BUILD_DIR)/pwm_dshot_test.*
 
 # Build PWM test example (FLASH mode - persistent)
 pwm_test_flash: $(BUILD_DIR) $(BUILD_DIR)/boot2.o $(BUILD_DIR)/crt0.o
@@ -318,3 +326,8 @@ help:
 	@echo "FPC: $(FPC)"
 	@echo "RTL: $(FPC_RTL)"
 	@echo "ARM: $(ARM_TOOLCHAIN)"
+	@echo ""
+	@echo "STM32F429: make stm32_all, or stm32_blink (see docs/STM32F429.md)"
+
+# STM32F429 targets
+include stm32.mk
